@@ -1,0 +1,158 @@
+Django Notes
+a. Environment Setup and Pip Usage
+
+To start working with Django, we first need to set up the environment.
+
+Install Python (if not already installed)
+Create a virtual environment:
+python -m venv myenv
+Activate virtual environment:
+Windows: myenv\Scripts\activate
+Install Django using pip:
+pip install django
+Verify installation:
+django-admin --version
+
+Understanding:
+A virtual environment helps isolate project dependencies. Pip is used to install Python packages like Django.
+
+
+
+
+
+b. Important Django Commands
+
+1. Runserver
+python manage.py runserver
+Starts the development server.
+
+2. Makemigrations
+python manage.py makemigrations
+Creates migration files based on model changes.
+
+3. Migrate
+python manage.py migrate
+Applies migrations to the database.
+
+4. Shell
+python manage.py shell
+Opens interactive Python shell to test code.
+
+5. Flush
+python manage.py flush
+Deletes all data from the database.
+
+Understanding:
+These commands help in running the project, managing database changes, and testing code.
+
+
+
+
+c. Explore settings.py
+
+settings.py is the main configuration file of a Django project.
+
+Key sections:
+
+INSTALLED_APPS → List of apps used in project
+DATABASES → Database configuration
+MIDDLEWARE → Request/response processing layers
+STATIC_URL → Static files path
+DEBUG → Development mode setting
+
+Understanding:
+This file controls how your Django project behaves.
+
+
+
+d. Models
+
+Models define the structure of your database.
+
+Example:
+
+from django.db import models
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+
+Understanding:
+
+Models represent database tables
+Fields represent columns
+Django automatically creates SQL queries
+e. Viewset
+
+Viewsets are used in Django REST Framework (DRF) to handle API logic.
+
+Example:
+
+from rest_framework.viewsets import ModelViewSet
+from .models import Student
+from .serializers import StudentSerializer
+
+class StudentViewSet(ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+Understanding:
+
+Combines multiple views (list, create, update, delete)
+Reduces code duplication
+Used for building APIs
+
+
+
+
+f. URLs
+
+URLs define routes for accessing views.
+
+Example:
+
+from django.urls import path
+from .views import home
+
+urlpatterns = [
+    path('', home),
+]
+
+Understanding:
+
+Maps URL paths to views
+Acts like a router in the application
+g. Django Admin
+
+Django provides a built-in admin panel.
+
+Steps:
+
+Create superuser:
+python manage.py createsuperuser
+Register model in admin.py:
+from django.contrib import admin
+from .models import Student
+
+admin.site.register(Student)
+
+Understanding:
+
+Allows managing database records visually
+No need to write extra UI code
+h. MVT Architecture (Model-View-Template)
+
+Django follows MVT pattern:
+
+Model
+Handles data and database
+View
+Contains business logic
+Template
+Handles UI (HTML files)
+
+Flow:
+User Request → URL → View → Model → Template → Response
+
+Understanding:
+Separates logic, data, and UI. Makes code organized and maintainable.
